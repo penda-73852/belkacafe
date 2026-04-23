@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Белка · Кафе в Пушкине</title>
+    <!-- Шрифты и иконки -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== ТЁМНОЕ ДЕРЕВО + ЗОЛОТО ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #120e0a;
+            color: #efe6dc;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(18, 14, 10, 0.96);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(227, 196, 146, 0.25);
+            padding: 14px 0;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            font-size: 2rem;
+            color: #e3c492;
+        }
+        .logo-text {
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+        .logo-text span {
+            font-size: 0.7rem;
+            display: block;
+            font-family: 'Inter', sans-serif;
+            color: #c9ae7a;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #efe6dc;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #e3c492;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #e3c492;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #e3c492;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-outline:hover {
+            background: #e3c492;
+            color: #120e0a;
+        }
+        .hero {
+            margin-top: 85px;
+            min-height: 90vh;
+            background: linear-gradient(107deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.5) 100%), url('https://placehold.co/1600x900/2c241f/e3c492?text=ВСТАВЬ+ФОТО+ИНТЕРЬЕРА+БЕЛКА') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+        }
+        .hero-content {
+            max-width: 700px;
+            padding: 40px 20px;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 12px rgba(0,0,0,0.6);
+        }
+        .price-badge {
+            font-size: 1.6rem;
+            background: rgba(227, 196, 146, 0.15);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 8px 28px;
+            border-radius: 60px;
+            border: 1px solid #e3c492;
+            margin: 20px 0;
+        }
+        .btn-primary {
+            background: #e3c492;
+            color: #120e0a;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-primary:hover {
+            background: #d4b07a;
+            transform: scale(1.02);
+        }
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(227, 196, 146, 0.1);
+        }
+        .section-title {
+            font-size: 2.4rem;
+            text-align: center;
+            margin-bottom: 56px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #e3c492;
+            margin: 16px auto 0;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .menu-item {
+            background: #1f1914;
+            border-radius: 24px;
+            padding: 18px 22px;
+            border-left: 4px solid #e3c492;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .item-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        .item-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #e3c492;
+        }
+        .item-desc {
+            width: 100%;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 8px;
+        }
+        .note-box {
+            background: #2a211b;
+            border-radius: 24px;
+            padding: 24px;
+            text-align: center;
+            margin-top: 40px;
+            border: 1px solid rgba(227, 196, 146, 0.3);
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+        .gallery-placeholder {
+            background: #1f1914;
+            border-radius: 28px;
+            height: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 1px dashed #e3c492;
+            color: #c9ae7a;
+        }
+        .gallery-placeholder i {
+            font-size: 2.5rem;
+            color: #e3c492;
+        }
+        .contacts-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            justify-content: space-between;
+        }
+        .contact-details {
+            flex: 1;
+        }
+        .contact-details p {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+        }
+        .social-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 30px 0;
+        }
+        .social-btn {
+            background: #2a211b;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: #efe6dc;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            border: 1px solid rgba(227, 196, 146, 0.3);
+        }
+        .social-btn:hover {
+            background: #e3c492;
+            color: #120e0a;
+        }
+        .map-card {
+            flex: 1;
+            background: #1f1914;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+        footer {
+            background: #0c0907;
+            text-align: center;
+            padding: 32px;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 820px) {
+            .hero h1 { font-size: 2.2rem; }
+            .header-flex { flex-direction: column; }
+            .nav-links { gap: 16px; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <i class="fas fa-tree logo-icon"></i>
+            <div class="logo-text">
+                Белка<br><span>кафе в Пушкине</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#menu">Меню</a>
+            <a href="#gallery">Фото</a>
+            <a href="#contacts">Контакты</a>
+        </div>
+        <button class="btn-outline" onclick="window.location.href='tel:+79110018427'">📞 Позвонить</button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-content">
+        <h1>Домашняя кухня<br>и тёплая атмосфера</h1>
+        <div class="price-badge">🍲 от 100 ₽ · завтраки, супы, шашлык</div>
+        <p style="font-size: 1.2rem; margin: 16px 0;">Цокольный этаж, уютно как дома. Своя выпечка, мангал, комплексные обеды для групп.</p>
+        <button class="btn-primary" onclick="document.getElementById('contacts').scrollIntoView({behavior: 'smooth'});"><i class="fas fa-calendar-check"></i> Забронировать столик</button>
+    </div>
+</section>
+
+<section id="menu">
+    <div class="container">
+        <h2 class="section-title">Наше меню</h2>
+
+        <!-- ВЫПЕЧКА -->
+        <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color:#e3c492;"><i class="fas fa-bread-slice"></i> Выпечка «С пылу с жару»</h3>
+        <div class="menu-grid">
+            <div class="menu-item"><span class="item-name">С капустой</span><span class="item-price">100 ₽</span></div>
+            <div class="menu-item"><span class="item-name">С картошкой</span><span class="item-price">100 ₽</span></div>
+            <div class="menu-item"><span class="item-name">С яблоком</span><span class="item-price">100 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Ватрушка</span><span class="item-price">100 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Булочка с корицей</span><span class="item-price">100 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Булочка с маком</span><span class="item-price">100 ₽</span></div>
+            <div class="menu-item"><span class="item-name">С луком и яйцом</span><span class="item-price">110 ₽</span></div>
+            <div class="menu-item"><span class="item-name">С рисом и яйцом</span><span class="item-price">110 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Курник</span><span class="item-price">120 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Ветчина и сыр</span><span class="item-price">120 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Беляш</span><span class="item-price">120 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Сосиска в тесте</span><span class="item-price">120 ₽</span></div>
+        </div>
+
+        <!-- ЗАВТРАКИ -->
+        <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color:#e3c492;"><i class="fas fa-sun"></i> Завтраки (15 мин)</h3>
+        <div class="menu-grid">
+            <div class="menu-item"><span class="item-name">Сырники с клюквенным соусом</span><span class="item-price">290 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Яичница с ветчиной и томатами + витаминный салат</span><span class="item-price">270 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Сэндвич с курицей (овощи, соус)</span><span class="item-price">220 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Сэндвич с ветчиной и сыром</span><span class="item-price">220 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Овсяная каша с маслом и джемом</span><span class="item-price">220 ₽</span></div>
+        </div>
+
+        <!-- САЛАТЫ -->
+        <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color:#e3c492;"><i class="fas fa-leaf"></i> Салаты (15 мин)</h3>
+        <div class="menu-grid">
+            <div class="menu-item"><span class="item-name">Цезарь с курицей (200 г)</span><span class="item-price">380 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Греческий салат (200 г)</span><span class="item-price">380 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Пушкинский с ветчиной (200 г)</span><span class="item-price">290 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Столичный (200 г)</span><span class="item-price">280 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Витаминный (150 г)</span><span class="item-price">170 ₽</span></div>
+        </div>
+
+        <!-- СУПЫ -->
+        <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color:#e3c492;"><i class="fas fa-utensils"></i> Супы (15 мин)</h3>
+        <div class="menu-grid">
+            <div class="menu-item"><span class="item-name">Домашняя солянка (350 г)</span><span class="item-price">450 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Борщ с курицей и сметаной (330 г)</span><span class="item-price">420 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Крем-суп грибной (350 г)</span><span class="item-price">350 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Крем-суп тыквенный (350 г)</span><span class="item-price">350 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Куриный бульон с лапшой и яйцом (350 г)</span><span class="item-price">320 ₽</span></div>
+        </div>
+
+        <!-- ПАСТА -->
+        <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color:#e3c492;"><i class="fas fa-pasta"></i> Паста (15 мин)</h3>
+        <div class="menu-grid">
+            <div class="menu-item"><span class="item-name">Болоньезе (мясной соус, томаты) 200 г</span><span class="item-price">410 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Карбонара (бекон, сливки, пармезан) 200 г</span><span class="item-price">390 ₽</span></div>
+            <div class="menu-item"><span class="item-name">С курицей и грибами (сливочный соус) 200 г</span><span class="item-price">390 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Маргарита (томатный соус, базилик) 200 г</span><span class="item-price">330 ₽</span></div>
+        </div>
+
+        <!-- ОСНОВНЫЕ БЛЮДА -->
+        <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color:#e3c492;"><i class="fas fa-drumstick-bite"></i> Основные блюда и гарниры</h3>
+        <div class="menu-grid">
+            <div class="menu-item"><span class="item-name">Плов с говядиной, морковью и нутом (300 г)</span><span class="item-price">480 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Гуляш говяжий с картофельным пюре (400 г)</span><span class="item-price">470 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Жаркое с картофелем и свининой (300 г)</span><span class="item-price">470 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Пельмени домашние со сметаной (200 г)</span><span class="item-price">420 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Картофель жареный с грибами (200 г)</span><span class="item-price">320 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Котлета из трески с капустой (100 г)</span><span class="item-price">310 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Котлета домашняя (свинина/курица, с капустой) 100 г</span><span class="item-price">260 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Спагетти с сыром (200 г)</span><span class="item-price">220 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Картофельное пюре (200 г)</span><span class="item-price">170 ₽</span></div>
+        </div>
+
+        <!-- ФРИТЮР -->
+        <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color:#e3c492;"><i class="fas fa-french-fries"></i> Фритюр</h3>
+        <div class="menu-grid">
+            <div class="menu-item"><span class="item-name">Куриные наггетсы (150 г) + томатный соус</span><span class="item-price">320 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Картофель фри (150 г) + томатный соус</span><span class="item-price">280 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Картофель по-деревенски (150 г) + томатный соус</span><span class="item-price">280 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Доп. соус (сырный, томатный, клюквенный)</span><span class="item-price">80 ₽</span></div>
+        </div>
+
+        <!-- МАНГАЛ (30 мин) -->
+        <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color:#e3c492;"><i class="fas fa-fire"></i> Мангал (30 мин)</h3>
+        <div class="menu-grid">
+            <div class="menu-item"><span class="item-name">Шашлык из свиной шеи (300 г)</span><span class="item-price">650 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Шашлык куриный из бедра (300 г)</span><span class="item-price">600 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Колбаски из баранины/говядины</span><span class="item-price">600 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Колбаски из свинины</span><span class="item-price">500 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Овощи-гриль (260 г)</span><span class="item-price">550 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Кукуруза-гриль (260 г)</span><span class="item-price">300 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Ароматная лепешка (220 г)</span><span class="item-price">200 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Лаваш (200 г)</span><span class="item-price">150 ₽</span></div>
+        </div>
+
+        <!-- НАПИТКИ -->
+        <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color:#e3c492;"><i class="fas fa-coffee"></i> Горячие напитки</h3>
+        <div class="menu-grid">
+            <div class="menu-item"><span class="item-name">Домашний глинтвейн (300 мл)</span><span class="item-price">380 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Латте «Имбирное печенье с халвой»</span><span class="item-price">320 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Раф на Ваш вкус</span><span class="item-price">320 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Латте</span><span class="item-price">300 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Флэт уайт</span><span class="item-price">280 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Какао с маршмеллоу</span><span class="item-price">280 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Двойной капучино</span><span class="item-price">280 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Двойной американо</span><span class="item-price">260 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Капучино (классика)</span><span class="item-price">220 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Капучино на альтернативном молоке</span><span class="item-price">300 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Американо</span><span class="item-price">180 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Эспрессо</span><span class="item-price">170 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Чай (чашка 200 мл)</span><span class="item-price">100 ₽</span></div>
+        </div>
+
+        <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color:#e3c492;"><i class="fas fa-teapot"></i> Чай в чайниках (900 мл)</h3>
+        <div class="menu-grid">
+            <div class="menu-item"><span class="item-name">Авторские чаи (Облепиха-имбирь, Клюква-апельсин, Малиновый сбор, Малина-облепиха)</span><span class="item-price">490 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Классический чай (черный, зеленый, фруктовый)</span><span class="item-price">390 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Добавки (чабрец, мелисса, имбирь)</span><span class="item-price">50 ₽</span></div>
+        </div>
+
+        <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color:#e3c492;"><i class="fas fa-wine-bottle"></i> Холодные напитки</h3>
+        <div class="menu-grid">
+            <div class="menu-item"><span class="item-name">Морс клюквенный (200/500 мл)</span><span class="item-price">150 ₽ / 290 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Компот из сухофруктов (200/500 мл)</span><span class="item-price">120 ₽ / 220 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Холодный чай (черный/зеленый) 500 мл</span><span class="item-price">200 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Сок в ассортименте (200 мл)</span><span class="item-price">170 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Кока-кола / Фанта / Спрайт (500 мл)</span><span class="item-price">160 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Вода газ/негаз (500 мл)</span><span class="item-price">150 ₽</span></div>
+        </div>
+
+        <!-- ДЕСЕРТЫ -->
+        <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color:#e3c492;"><i class="fas fa-cake"></i> Десерты и мороженое</h3>
+        <div class="menu-grid">
+            <div class="menu-item"><span class="item-name">Чизкейк Нью-Йорк</span><span class="item-price">320 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Пирог с вишней и мороженым</span><span class="item-price">320 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Ореховое пирожное</span><span class="item-price">280 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Сметанник</span><span class="item-price">260 ₽</span></div>
+            <div class="menu-item"><span class="item-name">Ванильное мороженое</span><span class="item-price">220 ₽</span><div class="item-desc">Добавки по 50 ₽</div></div>
+            <div class="menu-item"><span class="item-name">Пирожное «Картошка»</span><span class="item-price">140 ₽</span></div>
+            <div class="menu-item"><span class="item-name">УЛЫБКА</span><span class="item-price">Бесплатно!</span></div>
+        </div>
+
+        <!-- КОМПЛЕКСНОЕ ПИТАНИЕ -->
+        <div class="note-box">
+            <i class="fas fa-users"></i>
+            <p style="font-size: 1.2rem; margin-top: 8px;"><strong>Комплексное питание для тургрупп (2026 год)</strong></p>
+            <p>Завтраки: 420 ₽ · Обеды: от 490 ₽ до 580 ₽</p>
+            <p style="margin-top: 8px;">Уточняйте детали по телефону.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ГАЛЕРЕЯ (заглушки) -->
+<section id="gallery">
+    <div class="container">
+        <h2 class="section-title">Фотографии</h2>
+        <div class="gallery">
+            <div class="gallery-placeholder"><i class="fas fa-camera"></i> Интерьер</div>
+            <div class="gallery-placeholder"><i class="fas fa-camera"></i> Блюда</div>
+            <div class="gallery-placeholder"><i class="fas fa-camera"></i> Выпечка</div>
+            <div class="gallery-placeholder"><i class="fas fa-camera"></i> Общий зал</div>
+        </div>
+        <p style="text-align: center; margin-top: 24px;">⭐ Замени заглушки на свои фото — просто вставь ссылки вместо placehold</p>
+    </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section id="contacts">
+    <div class="container">
+        <h2 class="section-title">Контакты и как добраться</h2>
+        <div class="contacts-wrapper">
+            <div class="contact-details">
+                <p><i class="fas fa-map-marker-alt" style="color:#e3c492;"></i> <strong>Адрес:</strong> г. Пушкин, Средняя ул., 8 (цокольный этаж)</p>
+                <p><i class="fas fa-phone-alt"></i> <strong>Телефон:</strong> <a href="tel:+79110018427" style="color:#e3c492;">+7 (911) 001-84-27</a></p>
+                <p><i class="far fa-clock"></i> <strong>Часы работы:</strong><br>
+                Пн, Ср–Вс: 10:00 – 21:00<br>
+                Вторник: выходной</p>
+                <div class="social-buttons">
+                    <a href="https://wa.me/79110018427" target="_blank" class="social-btn"><i class="fab fa-whatsapp fa-lg"></i> WhatsApp</a>
+                    <a href="https://t.me/+79110018427" target="_blank" class="social-btn"><i class="fab fa-telegram fa-lg"></i> Telegram</a>
+                </div>
+                <button class="btn-primary" style="background:#1f1914; border:1px solid #e3c492; color:#e3c492;" onclick="window.location.href='tel:+79110018427'">📞 Позвонить сейчас</button>
+            </div>
+            <div class="map-card">
+                <i class="fas fa-map" style="font-size: 3rem; color:#e3c492;"></i>
+                <p style="margin: 16px 0;">Пушкин, Средняя ул., 8</p>
+                <a href="https://yandex.ru/maps/?text=Пушкин, Средняя улица, 8" target="_blank" class="social-btn">Открыть Яндекс.Карты →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>«Белка» — домашняя кухня, уют и тепло в центре Пушкина</p>
+    <p>© 2026 · Бронирование по телефону или в мессенджерах</p>
+</footer>
+
+<script>
+    // ========== ЗАМЕТКИ ДЛЯ ЗАМЕНЫ ФОТО ==========
+    // 1. Фон героя: измени background-image у .hero
+    // 2. В галерее вместо заглушек добавь свои изображения
+    // 3. Все цены, адрес, часы работы — твои
+    console.log('Сайт "Белка" готов!');
+</script>
+</body>
+</html>
